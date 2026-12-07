@@ -168,7 +168,7 @@ const spNext = () => { clearInterval(spT); if (spI >= spQ.length) return spEnd()
   $('#SP').innerHTML = `<div class="sp-top"><span>${spI + 1} / ${spQ.length}</span><span>✓ ${spOk}</span></div><div class="timer"><i></i></div><div class="sp-q">${esc(t).replace('___', '<u>&nbsp;</u>')}</div><div class="sp-opts">${opts.map(o => `<button>${esc(o)}</button>`).join('')}</div>`;
   const bar = $('#SP .timer i'), t0 = Date.now(); let fin = false;
   const answer = btn => { if (fin) return; fin = true; clearInterval(spT); const right = btn && btn.textContent === good;
-    $$('#SP .sp-opts button').forEach(b => b.classList.add(b.textContent === good ? 'ok' : (b === btn ? 'no' : '')));
+    $$('#SP .sp-opts button').forEach(b => { const c = b.textContent === good ? 'ok' : (b === btn ? 'no' : ''); if (c) b.classList.add(c); });
     if (right) spOk++; else { spW.push(`<div>${esc(t.replace('___', btn ? '[' + btn.textContent + ']' : '[⏱]'))} → <b>${esc(good)}</b> — ${esc(why)}</div>`); mist(`Скорость: «${t}» → ${btn ? btn.textContent : 'не успела'} вместо «${good}»`); }
     spI++; setTimeout(spNext, right ? 700 : 1600); };
   $$('#SP .sp-opts button').forEach(b => b.onclick = () => answer(b));
